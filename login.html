@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Effigy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --canvas-bg: #F5F6FA;
+            --dark-matte-sidebar: #0B0D0C;
+            --solace-accent: #7C3AED;
+            --card-surface: #FFFFFF;
+            --dark-carbon: #1F2937;
+            --muted-slate: #6B7280;
+            --soft-border: #E5E7EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.015em;
+        }
+
+        body {
+            background-color: var(--canvas-bg);
+            color: var(--dark-carbon);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .login-container {
+            background: var(--card-surface);
+            border: 1px solid var(--soft-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            background: var(--solace-accent);
+            color: #FFFFFF;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .brand-header h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark-matte-sidebar);
+        }
+
+        .intro-text {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .intro-text h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+            color: var(--dark-matte-sidebar);
+        }
+
+        .intro-text p {
+            font-size: 0.875rem;
+            color: var(--muted-slate);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--dark-carbon);
+            text-transform: uppercase;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group input {
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--soft-border);
+            border-radius: 12px;
+            outline: none;
+            font-size: 0.95rem;
+            background-color: #F9FAFB;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--solace-accent);
+            background-color: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+
+        /* Password Field Configuration */
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            cursor: pointer;
+            color: var(--muted-slate);
+            font-size: 0.85rem;
+            font-weight: 700;
+            user-select: none;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.75rem;
+            font-size: 0.85rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-carbon);
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            accent-color: var(--solace-accent);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .forgot-pass {
+            color: var(--solace-accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .forgot-pass:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            background-color: var(--solace-accent);
+            color: #FFFFFF;
+            border: none;
+            padding: 0.9rem;
+            width: 100%;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.2);
+            transition: opacity 0.2s;
+        }
+
+        .login-btn:hover {
+            opacity: 0.9;
+        }
+
+        .error-msg {
+            color: #EF4444;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="brand-header">
+            <div class="brand-logo">E</div>
+            <h2>Effigy</h2>
+        </div>
+
+        <div class="intro-text">
+            <h3>Welcome Back</h3>
+            <p>Enter your credentials to access TaskSphere dashboard</p>
+        </div>
+
+        <div class="error-msg" id="errorMsg">Invalid email or password.</div>
+
+       <form id="loginForm">
+            <!-- 1. Username Field (Ab is par bhi baqi fields jaisa design apply hoga) -->
+            <div class="form-group">
+                <label for="loginUsername">USERNAME</label>
+                <input type="text" id="loginUsername" placeholder="Enter username (e.g. Syeda Emaan)" required autocomplete="off">
+            </div>
+
+            <!-- 2. Email Address Field -->
+            <div class="form-group">
+                <label for="loginEmail">EMAIL ADDRESS</label>
+                <input type="email" id="loginEmail" placeholder="name@company.com" required autocomplete="email">
+            </div>
+
+            <!-- 3. Password Field -->
+            <div class="form-group">
+                <label for="loginPassword">PASSWORD</label>
+                <div class="input-wrapper">
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    <span class="password-toggle" id="passwordToggle">SHOW</span>
+                </div>
+            </div>
+
+            <!-- Remember me & Forgot Password Row -->
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    Remember me
+                </label>
+                <a href="#" class="forgot-pass">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">Sign In</button>
+        </form>
+    </div>
+
+    <script>
+    // Password visibility toggle logic
+    const passwordInput = document.getElementById('loginPassword'); // ID sahi kar di
+    const passwordToggle = document.getElementById('passwordToggle');
+
+    passwordToggle.addEventListener('click', () => {
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            passwordToggle.textContent = 'HIDE';
+        } else {
+            passwordInput.type = 'password';
+            passwordToggle.textContent = 'SHOW';
+        }
+    });
+
+    // Form Submit Handler
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const usernameValue = document.getElementById('loginUsername').value;
+        const emailValue = document.getElementById('loginEmail').value.trim(); // ID sahi kar di
+        const passwordValue = document.getElementById('loginPassword').value; // ID sahi kar di
+        const errorMsg = document.getElementById('errorMsg');
+
+        // Validation
+        if (emailValue === "" || passwordValue.length < 6) {
+            errorMsg.style.display = 'block';
+            errorMsg.innerText = "Please enter valid credentials (password 6+ chars).";
+            return;
+        }
+
+        // Data Save
+        localStorage.setItem('activeUserName', usernameValue);
+        
+        // Redirect
+        window.location.href = "index.html"; 
+    });
+</script>
+</body>
+</html>

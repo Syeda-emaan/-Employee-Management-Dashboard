@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effigy - Employee Management Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        <!-- SIDEBAR PANEL -->
+        <aside class="sidebar-panel" id="sidebarPanelNode">
+            <div class="sidebar-brand">
+                <div class="brand-logo-icon">E</div>
+                <h2>Effigy</h2>
+                <button class="mobile-sidebar-close-btn" id="sidebarMobileDismissBtn">✕</button>
+            </div>
+
+            <!-- NAVIGATION MENU -->
+            <div class="menu-section">
+                <span class="section-tag">MAIN CONSOLE</span>
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-view="dashboard">📊 Dashboard</button>
+                    <button class="nav-item" data-view="attendance">🕐 Attendance</button>
+                    <button class="nav-item" data-view="leave">📅 Leaves</button>
+                    <button class="nav-item" data-view="team">👥 Team Member</button>
+                    <button class="nav-item" data-view="history">📋 History logs</button>
+                    <button class="nav-item" data-view="payroll">💰 Salary logs</button>
+                </nav>
+            </div>
+
+            <!-- LIVE METRICS -->
+            <div class="menu-section">
+                <span class="section-tag">LIVE METRICS</span>
+                <div class="quick-tags" id="sidebarLiveMetrics">
+                    <div class="tag-item">
+                        <span class="tag-left-label">
+                            <span class="dot eng"></span>
+                            Engineering Node
+                        </span>
+                        <span class="metrics-count-badge">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USER FOOTER - SINGLE VERSION ONLY -->
+            <div class="sidebar-user-footer">
+                <div class="user-avatar" id="footerAvatarNode">SE</div>
+                <div class="user-meta">
+                    <h4 id="footerNameNode">Shahzaib Khan</h4>
+                    <p id="footerRoleNode">Employee</p>
+                </div>
+                <div class="session-switch-icon">⋮</div>
+            </div>
+
+            <!-- LOGOUT BUTTON - SINGLE VERSION ONLY -->
+            <button id="userFooterBtn" class="logout-button" onclick="logoutUser()" style="width: 100%; padding: 0.65rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(239,68,68,0.1); color: #EF4444; border-radius: 12px; font-weight: 700; cursor: pointer; margin-top: 1rem;">Logout</button>
+
+        </aside>
+
+        <!-- MOBILE OVERLAY -->
+        <div class="sidebar-mobile-overlay hidden" id="sidebarMobileOverlay"></div>
+
+        <!-- MAIN WORKSPACE -->
+        <div class="workspace-area">
+            <!-- WORKSPACE HEADER -->
+            <div class="workspace-header">
+                <div class="header-left-cluster">
+                    <button class="mobile-hamburger-trigger" id="hamburgerMenuOpenBtn">☰</button>
+                    <div class="greeting-block">
+                        <h1>Hello!</h1>
+                        <p>Hope you're having a productive day :)</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="timeline-date-navigator">
+                        <span class="timeline-calendar-icon">📅</span>
+                        <div class="date-input-wrapper">
+                            <label>TARGET LOGS DATE CONTEXT</label>
+                            <input type="date" id="systemOperationalDate">
+                        </div>
+                    </div>
+
+                    <div class="search-bar-wrapper">
+                        <span class="drop-filter-icon">🔍</span>
+                        <select id="globalSearchDropdown" class="modern-header-select">
+                            <option value="">Filter database...</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Design">Design</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="HR">HR</option>
+                        </select>
+                    </div>
+
+                    <button id="openAddModal" class="action-trigger-btn">+ Create Request</button>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT AREA -->
+            <main class="solace-layout-grid">
+                <!-- LEFT COLUMN (Main Content) -->
+                <div class="solace-main-stack">
+
+                    <!-- DASHBOARD VIEW -->
+                    <div id="view-dashboard" class="view-content-pane">
+                        <!-- Metrics Grid -->
+                        <div class="metrics-quad-grid">
+                            <div class="solace-metric-card">
+                                <div class="card-meta-top">
+                                    <span>Total Employees</span>
+                                    <div class="card-icon-badge purple">👥</div>
+                                </div>
+                                <div class="gauge-combo-box">
+                                    <h2 id="dashPresentCount">0</h2>
+                                </div>
+                                <div style="font-size: 0.85rem; color: var(--muted-slate);">
+                                    <span id="presentRatio">0/0</span> active today
+                                </div>
+                            </div>
+
+                            <div class="solace-metric-card">
+                                <div class="card-meta-top">
+                                    <span>Employee's Present Today</span>
+                                    <div class="card-icon-badge green">✓</div>
+                                </div>
+                                <div class="gauge-combo-box">
+                                    <h2>0</h2>
+                                    <div class="semi-gauge-wrapper">
+                                        <div class="semi-gauge gauge-green" id="presentGaugeArc"></div>
+                                    </div>
+                                </div>
+                                <div class="gauge-percentage" id="presentPercentageText">0%</div>
+                            </div>
+
+                            <div class="solace-metric-card">
+                                <div class="card-meta-top">
+                                    <span>Employee's on Leave</span>
+                                    <div class="card-icon-badge red">📌</div>
+                                </div>
+                                <div class="gauge-combo-box">
+                                    <h2 id="dashLeaveCount">00</h2>
+                                    <div class="semi-gauge-wrapper">
+                                        <div class="semi-gauge gauge-red" id="leaveGaugeArc"></div>
+                                    </div>
+                                </div>
+                                <div class="gauge-percentage" id="leavePercentageText">0%</div>
+                            </div>
+
+                            <div class="solace-metric-card">
+                                <div class="card-meta-top">
+                                    <span>Employee's Late Today</span>
+                                    <div class="card-icon-badge yellow">⏰</div>
+                                </div>
+                                <div class="gauge-combo-box">
+                                    <h2 id="dashLateCount">0</h2>
+                                    <div class="semi-gauge-wrapper">
+                                        <div class="semi-gauge gauge-yellow" id="lateGaugeArc"></div>
+                                    </div>
+                                </div>
+                                <div class="gauge-percentage" id="latePercentageText">0%</div>
+                            </div>
+                        </div>
+
+                        <!-- Attendance Table -->
+                        <div class="solace-panel-card">
+                            <div class="panel-card-header">
+                                <h3 id="attendanceStreamTitle">Today's Attendance Stream</h3>
+                            </div>
+                            <div class="table-scroll-frame">
+                                <table class="solace-embedded-table">
+                                    <thead>
+                                        <tr>
+                                            <th>EMP NAME</th>
+                                            <th>DIVISION CORE</th>
+                                            <th>CHECK-IN POINT</th>
+                                            <th>CHECK-OUT POINT</th>
+                                            <th>STATUS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboardAttendanceLog"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ATTENDANCE VIEW -->
+                    <div id="view-attendance" class="view-content-pane hidden">
+                        <div class="solace-panel-card attendance-terminal-card">
+                            <h3>Attendance Terminal</h3>
+                            <form class="terminal-action-form">
+                                <div class="form-field-node">
+                                    <label>SELECT EMPLOYEE FOR VERIFICATION</label>
+                                    <select id="attendanceEmployeeSelect"></select>
+                                </div>
+                                <div class="terminal-buttons-row">
+                                    <button type="button" id="btnTerminalCheckIn" class="terminal-btn check-in">✓ Check In</button>
+                                    <button type="button" id="btnTerminalCheckOut" class="terminal-btn check-out">→ Check Out</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="solace-panel-card">
+                            <div class="panel-card-header">
+                                <h3 id="terminalLedgerTitle">Terminal Ledger Audit</h3>
+                            </div>
+                            <div class="table-scroll-frame">
+                                <table class="solace-embedded-table">
+                                    <thead>
+                                        <tr>
+                                            <th>NAME</th>
+                                            <th>DEPARTMENT</th>
+                                            <th>CHECK-IN</th>
+                                            <th>CHECK-OUT</th>
+                                            <th>STATUS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="terminalAttendanceTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LEAVE VIEW -->
+                    <div id="view-leave" class="view-content-pane hidden">
+                        <div class="solace-panel-card attendance-terminal-card">
+                            <h3>Leave Allocation Terminal</h3>
+                            <form id="leaveAllocationForm" class="terminal-action-form">
+                                <div class="form-field-node">
+                                    <label>SELECT EMPLOYEE FOR LEAVE ALLOCATION</label>
+                                    <select id="leaveEmployeeSelect"></select>
+                                </div>
+                                <div class="form-field-node">
+                                    <label>LEAVE REASON</label>
+                                    <input type="text" id="leaveReasonInput" placeholder="e.g., Medical Leave, Personal Work">
+                                </div>
+                                <div class="form-field-node">
+                                    <label>LEAVE DURATION (DAYS)</label>
+                                    <input type="number" id="leaveDurationInput" placeholder="e.g., 2" min="1">
+                                </div>
+                                <button type="submit" class="terminal-btn check-in">Allocate Leave</button>
+                            </form>
+                        </div>
+
+                        <div class="solace-panel-card">
+                            <div class="panel-card-header">
+                                <h3 id="leaveRegistryTitle">Leaves Registry Log</h3>
+                            </div>
+                            <div class="table-scroll-frame">
+                                <table class="solace-embedded-table">
+                                    <thead>
+                                        <tr>
+                                            <th>NAME</th>
+                                            <th>DEPARTMENT</th>
+                                            <th>REASON</th>
+                                            <th>DURATION</th>
+                                            <th>ACTION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="leaveRegistryTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TEAM VIEW -->
+                    <div id="view-team" class="view-content-pane hidden">
+                        <div class="solace-panel-card">
+                            <div class="filter-controls-shelf">
+                                <h3>Enterprise Roster Vault</h3>
+                            </div>
+                            <div id="rosterDataStream"></div>
+                            <div id="noRecordsFallback" class="solace-empty-state hidden">
+                                <div class="shadow-icon">📭</div>
+                                <p>No records found for the selected filter.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HISTORY VIEW -->
+                    <div id="view-history" class="view-content-pane hidden">
+                        <div class="solace-panel-card historical-archive-card">
+                            <div class="archive-banner-meta">
+                                <div class="icon-frame-meta">📊</div>
+                                <div>
+                                    <h4>History Logs Archives</h4>
+                                    <p>View breakdown activities corresponding to historical date frames.</p>
+                                </div>
+                            </div>
+
+                            <div class="archive-split-grid">
+                                <div class="summary-analytics-pill">
+                                    <h5>Summary Analytics</h5>
+                                    <div class="pill-metrics-strip">
+                                        <div class="strip-node">
+                                            <span class="lbl">Present Count</span>
+                                            <strong id="histPresentCount">0</strong>
+                                        </div>
+                                        <div class="strip-node">
+                                            <span class="lbl">Late Count</span>
+                                            <strong id="histLateCount">0</strong>
+                                        </div>
+                                        <div class="strip-node">
+                                            <span class="lbl">Leave Count</span>
+                                            <strong id="histLeaveCount">0</strong>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="audit-history-table-container">
+                                    <h5>Audit Logs Timeline</h5>
+                                    <div class="table-scroll-frame">
+                                        <table class="solace-embedded-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>NAME</th>
+                                                    <th>DEPARTMENT</th>
+                                                    <th>STATUS</th>
+                                                    <th>DETAILS</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="historyArchivedLogsTableBody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAYROLL VIEW -->
+                    <div id="view-payroll" class="view-content-pane hidden">
+                        <div class="solace-panel-card">
+                            <h3>Financial Ledger Base</h3>
+                            <p style="margin-top: 1rem; font-size: 0.95rem;">Monthly Payroll Disbursed:</p>
+                            <h2 style="font-size: 2rem; font-weight: 800; margin-top: 0.5rem;" id="payrollTotalDisbursed">$0</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN (Feed Sidebar) -->
+                <div class="solace-feed-sidebar" id="globalHeaderActions">
+                    <!-- Present Feed -->
+                    <div class="solace-feed-panel">
+                        <div class="feed-header">
+                            <div class="feed-title-left">✓ Present Feed</div>
+                            <div class="feed-ratio-badge" id="presentRatio">0/0</div>
+                        </div>
+                        <div class="feed-list" id="presentFeedContainer"></div>
+                    </div>
+
+                    <!-- Leave Feed -->
+                    <div class="solace-feed-panel">
+                        <div class="feed-header">
+                            <div class="feed-title-left">📌 Leave Feed</div>
+                            <div class="feed-ratio-badge" id="leaveRatio">0/0</div>
+                        </div>
+                        <div class="feed-list" id="leaveFeedContainer"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL SHEET -->
+    <div class="modal-system-backdrop hidden" id="modalOverlay">
+        <div class="modal-sheet">
+            <div class="sheet-header">
+                <h3 id="sheetTitle">Configure System Node</h3>
+                <button type="button" class="sheet-dismiss" id="closeCross">✕</button>
+            </div>
+
+            <form id="configForm">
+                <input type="hidden" id="targetProfileId">
+                <div id="errorName" class="validation-error-msg hidden">Name must only contain letters and spaces.</div>
+                <div id="errorEmail" class="validation-error-msg hidden">Email must be from a corporate domain (not Gmail, Yahoo, etc.).</div>
+
+                <div class="form-field-node">
+                    <label>EMPLOYEE NAME</label>
+                    <input type="text" id="inputName" placeholder="Full Name" required>
+                </div>
+
+                <div class="form-field-node">
+                    <label>EMAIL ADDRESS</label>
+                    <input type="email" id="inputEmail" placeholder="name@company.com" required>
+                </div>
+
+                <div class="field-dual-row">
+                    <div class="form-field-node">
+                        <label>DEPARTMENT</label>
+                        <select id="inputDept" required>
+                            <option value="">Select Department</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Design">Design</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="HR">HR</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field-node">
+                        <label>ROLE</label>
+                        <input type="text" id="inputRole" placeholder="Job Title" required>
+                    </div>
+                </div>
+
+                <div class="form-field-node">
+                    <label>ANNUAL SALARY</label>
+                    <input type="number" id="inputSalary" placeholder="Amount in USD" required>
+                </div>
+
+                <div class="sheet-actions-footer">
+                    <button type="button" class="action-btn-dismiss" id="closeCancel">Cancel</button>
+                    <button type="submit" class="action-btn-commit" id="commitBtn">Deploy Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    
+    <!-- GLOBAL LOGOUT FUNCTION -->
+    <script>
+        function logoutUser() {
+            if (confirm("Do you want to logout?")) {
+                console.log("✓ Logout function triggered");
+                
+                // Clear ALL user data
+                localStorage.removeItem("userName");
+                localStorage.removeItem("userEmail");
+                localStorage.removeItem("userRole");
+                localStorage.removeItem("userInitials");
+                localStorage.removeItem("activeUserName");
+                localStorage.removeItem("isLoggedIn");
+                localStorage.removeItem("solace_active_user_session");
+                
+                console.log("✓ All localStorage cleared");
+                
+                // Redirect to login
+                window.location.href = "login.html";
+            }
+        }
+    </script>
+
+</body>
+</html>
